@@ -26,7 +26,8 @@
 ## ITER-04 · 核验、失败留痕与修复
 
 - 首次 `verify.py` **16 个 FAIL**：`/lab/` 全部 404；诊断 `pages/builds/latest` 得 `status: building`，为 **Pages 构建中间态**，非部署失败；`built` 后复跑 **PASS 39 / FAIL 0**。另修一处断言：仓库实际 11 个文件（10 交付 + Apache `LICENSE`），原写 10。
-- 首次 `qa_live.py` **21 PASS / 1 FAIL**：390px 横向溢出。定位到 `.metrics` 网格项默认 `min-width:auto`，被 `.metric .s` 的等宽长来源文本撑开（`scrollWidth 421 > innerWidth 390`）。修法：`grid-template-columns` 全改 `minmax(0,1fr)`、`.metric{min-width:0}`、`.s{overflow-wrap:anywhere}`。作为第二次真实 commit 留痕，不掩饰失败。
+- 首次 `qa_live.py` **21 PASS / 1 FAIL**：390px 横向溢出。定位到 `.metrics` 网格项默认 `min-width:auto`，被 `.metric .s` 的等宽长来源文本撑开（`scrollWidth 421 > innerWidth 390`）。修法：`grid-template-columns` 全改 `minmax(0,1fr)`、`.metric{min-width:0}`、`.s{overflow-wrap:anywhere}`（commit `3679b219a6`）。
+- 复跑仍溢出：逐元素 `scrollWidth` 排查发现 `.metric .v` 的大字号 `12（A1/B7/C4）` 无断点撑到 191px（列宽 138px），`scrollWidth 410`。再修：`.v{overflow-wrap:anywhere}` + 520px 以下字号 30→23px、卡片内边距收窄（commit `1edaa4dc74`）。**两轮失败都留痕，没有改 QA 断言糊过去。**
 - 最终结果写入 `data/核验结果.md` 与 `data/qa_live.json`；截图存 `预览/`。
 
 ## ITER-05 · 回填
