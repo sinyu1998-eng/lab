@@ -51,7 +51,7 @@ h2{font-family:var(--serif);font-size:30px;margin:0;letter-spacing:-.3px}
 /* 指标 */
 .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .metric{background:var(--card);border:1px solid var(--line);padding:18px 16px;border-radius:3px;min-width:0}
-.metric .v{font-family:var(--serif);font-size:30px;line-height:1.1;color:var(--ink)}
+.metric .v{font-family:var(--serif);font-size:30px;line-height:1.1;color:var(--ink);overflow-wrap:anywhere}
 .metric .l{font-size:12.5px;margin-top:7px;color:var(--ink2)}
 .metric .s{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:8px;line-height:1.5;overflow-wrap:anywhere}
 
@@ -113,6 +113,8 @@ footer code{font-family:var(--mono);font-size:11px}
 @media(max-width:520px){
   .wrap{padding:0 16px}
   .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metric{padding:14px 12px}
+  .metric .v{font-size:23px}
   .nav .links{display:none}
   .hero{padding:52px 0 38px}
   section{padding:44px 0}
