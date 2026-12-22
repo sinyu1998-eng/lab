@@ -23,9 +23,15 @@
 - `deploy.py` 建 `sinyu1998-eng/lab` 公开仓（Apache-2.0）并开 Pages；注入 `config.js?v=1.0.15` 与 `contact-pay-kit.js?v=1.0.15`。
 - Pages 首次构建中间态按既有经验诊断 `pages/builds/latest`，不靠猜、不掩饰。
 
-## ITER-04 · 核验与回填（本条在核验完成后回填）
+## ITER-04 · 核验、失败留痕与修复
 
-`verify.py` 线上只读核验、`qa_live.py` Playwright 交互 QA；结果写入 `data/核验结果.md` 与 `data/qa_live.json`。失败项如实留痕并作为下一轮迭代。
+- 首次 `verify.py` **16 个 FAIL**：`/lab/` 全部 404；诊断 `pages/builds/latest` 得 `status: building`，为 **Pages 构建中间态**，非部署失败；`built` 后复跑 **PASS 39 / FAIL 0**。另修一处断言：仓库实际 11 个文件（10 交付 + Apache `LICENSE`），原写 10。
+- 首次 `qa_live.py` **21 PASS / 1 FAIL**：390px 横向溢出。定位到 `.metrics` 网格项默认 `min-width:auto`，被 `.metric .s` 的等宽长来源文本撑开（`scrollWidth 421 > innerWidth 390`）。修法：`grid-template-columns` 全改 `minmax(0,1fr)`、`.metric{min-width:0}`、`.s{overflow-wrap:anywhere}`。作为第二次真实 commit 留痕，不掩饰失败。
+- 最终结果写入 `data/核验结果.md` 与 `data/qa_live.json`；截图存 `预览/`。
+
+## ITER-05 · 回填
+
+把核验与 QA 数字回填本文件、`04_督办清单_闭环跟踪.md` 与交付总结；`deploy.py` 幂等复跑无差异。
 
 ## 边界
 
