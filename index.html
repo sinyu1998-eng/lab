@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CloudSail Lab · 独立 · 公开 · 可复现</title>
+<meta name="description" content="CloudSail Lab：把已上线的工程资产按研究方向组织成可核验的独立研究实验室门户。未融资、无估值、不编论文与团队。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand"><span class="mark"></span>CloudSail Lab <small>working name</small></div>
+    <nav class="links">
+      <a href="#metrics">Live Metrics</a>
+      <a href="#tracks">研究方向</a>
+      <a href="#repro">复现性</a>
+      <a href="#posture">融资口径</a>
+      <a href="#artifacts">公开产出</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Independent Research Lab · Build in Public</div>
+    <h1>CloudSail Lab</h1>
+    <p class="sub">独立 · 公开 · 可复现</p>
+    <p class="lede">把已经上线的工程资产，按<strong>五个研究方向</strong>重新组织成一个可核验的实验室门户。改的是叙事载体与信息架构，不是资产实质：每条方向都写明当前状态、真实链接与可复跑命令，能查到什么就写什么。</p>
+    <div class="status" id="status-pills">
+      <span class="pill warn">未融资 · 无估值 · 无投资方</span>
+      <span class="pill warn">未对外募资</span>
+      <span class="pill warn">未注册新主体 / 未更名既有实体</span>
+      <span class="pill warn">工作名（working name）</span>
+      <span class="pill ok">15 / 15 线上渠道 HTTP 200</span>
+      <span class="pill" id="exp-pill">EXP · 读取中</span>
+    </div>
+    <div class="cta">
+      <a class="btn" href="#tracks">看 5 个研究方向</a>
+      <a class="btn ghost" href="https://sinyu1998-eng.github.io/delivery/">统一交付台（170 个目录）</a>
+      <a class="btn ghost" href="https://sinyu1998-eng.github.io/intent/">登记合作意向</a>
+    </div>
+  </div>
+</div>
+
+<section id="metrics">
+  <div class="wrap">
+    <div class="kicker">Evidence / 可核验</div>
+    <div class="sec-head"><h2>Live Metrics</h2><span class="note" id="snapshot-note">快照加载中</span></div>
+    <div class="metrics" id="metrics-grid"></div>
+    <p class="note" style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:16px">
+      数字来自 <code>inventory.py</code> 真实扫描与本项目核验脚本输出，非估算；「历史核验结果」不代表本轮重跑。
+    </p>
+  </div>
+</section>
+
+<section id="tracks">
+  <div class="wrap">
+    <div class="kicker">Research Agenda / 研究方向</div>
+    <div class="sec-head"><h2>五个研究方向</h2><span class="note">每个方向：问题 → 资产 → 状态 → 证据</span></div>
+    <div class="filters" id="track-filters">
+      <button class="fbtn on" data-f="all">全部</button>
+      <button class="fbtn" data-f="live">含已上线资产</button>
+      <button class="fbtn" data-f="spec">规格 / 内容级</button>
+    </div>
+    <div class="tracks" id="track-grid"></div>
+  </div>
+</section>
+
+<section id="repro">
+  <div class="wrap">
+    <div class="kicker">Reproducibility / 复现性</div>
+    <div class="sec-head"><h2>复现性分级</h2><span class="note">当前整体处于 L1</span></div>
+    <div class="levels" id="level-grid"></div>
+    <div class="cmd"># Ⅰ 类（方法级）骨架自检：无授权数据时按设计退出码 2，拒绝生成示例数据
+python3 repro/pipeline.py --check
+
+# 12 条研究条目分级矩阵（A1 / B7 / C4）
+https://sinyu1998-eng.github.io/research-repro/docs/REPRO_MATRIX.html
+
+# Agent 交付状态机自测（21 / 21）
+node kit/task-envelope.js --self-test</div>
+    <p class="note" style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:14px">
+      12 条研究条目原件 PDF 均不在公开工作区；公开检索未找到可归属到本人的公开学术记录。缺原件与数据时只写规格与方法骨架，不做「用 LLM 生成类似数据再跑一遍」的伪复现。
+    </p>
+  </div>
+</section>
+
+<section id="posture">
+  <div class="wrap">
+    <div class="kicker">Funding Posture / 融资口径</div>
+    <div class="sec-head"><h2>可说与不可说</h2><span class="note">口径即纪律，不是话术包装</span></div>
+    <div class="fact" id="market-fact"></div>
+    <div class="posture">
+      <div class="pbox"><h4>可说（有证据）</h4><ul id="say-list"></ul></div>
+      <div class="pbox no"><h4>不可说（无证据，不写）</h4><ul id="no-list"></ul></div>
+    </div>
+    <div class="cmd" style="margin-top:18px"># 口径详细来源与合规清单见交付包
+01_融资叙事口径_可说与不可说.md
+02_Lab化重构说明_改了什么与没改什么.md</div>
+  </div>
+</section>
+
+<section id="artifacts">
+  <div class="wrap">
+    <div class="kicker">Open Artifacts / 公开产出</div>
+    <div class="sec-head"><h2>产出与核验留痕</h2><span class="note">本地交付目录 ≠ 已上线渠道</span></div>
+    <div class="posture">
+      <div class="pbox">
+        <h4>公开资产索引</h4>
+        <ul style="list-style:none;padding:0">
+          <li><a href="https://sinyu1998-eng.github.io/delivery/">统一交付台 /delivery/</a> — 170 个本地交付目录、3943 个文件，可筛选</li>
+          <li><a href="https://sinyu1998-eng.github.io/buildinpublic/">Build in Public /buildinpublic/</a> — 公开构建日志与 CHANGELOG</li>
+          <li><a href="https://sinyu1998-eng.github.io/research-repro/">科研成果复现台 /research-repro/</a> — 规格、矩阵、治理章程</li>
+          <li><a href="https://sinyu1998-eng.github.io/fde-community/">FDE 社区 /fde-community/</a> — 7 分类、41 条内容</li>
+          <li><a href="https://github.com/sinyu1998-eng/lab">github.com/sinyu1998-eng/lab</a> — 本门户源码，Apache-2.0</li>
+        </ul>
+      </div>
+      <div class="pbox">
+        <h4>历史核验结果</h4>
+        <div class="rows" id="verify-rows"></div>
+        <p class="note" style="font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:12px">以上为 2026-12-22 各交付包 <code>verify.py</code> 输出，非本轮重跑；本轮核验结果见 <code>data/核验结果.md</code>。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="people">
+  <div class="wrap">
+    <div class="kicker">People / 人员</div>
+    <div class="sec-head"><h2>一人实验室</h2><span class="note">不编团队、顾问与合作机构</span></div>
+    <div class="fact">Qianru (Carol) Huang — 研究与工程由本人负责；公开身份见 <a href="https://sinyu1998-eng.github.io/qianru-huang-bio/">英文个人简介</a> 与 <a href="https://sinyu1998-eng.github.io/research/">研究档案页</a>。既有公司主体：杭州青袖科技有限公司（CPK <code>brand</code> 段登记的已核验事实）；本 Lab 为研究方向组织方式，<strong>不新增法人、不新增任职、不新增学术头衔</strong>。</div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="kicker">FAQ / 口径问答</div>
+    <div class="sec-head"><h2>七个会被问到的问题</h2><span class="note">回答都以「能不能核验」为准</span></div>
+    <div class="faq">
+      <details><summary>为什么改成 Lab？</summary><p>2026 年公开融资环境里「新型实验室」是活跃形态，把既有资产按研究方向组织更便于外部理解。但改名不改变资产实质：没有新增成果、没有新增主体、没有融资动作。</p></details>
+      <details><summary>已经融资了吗？估值多少？</summary><p>没有。未融资、无估值、无投资方、未对外募资。市场上「产品前实验室获巨额种子轮」的公开报道属于他人案例，不构成对本项目的任何推断。</p></details>
+      <details><summary>有论文或顶会成果吗？</summary><p>12 条研究条目的证据分级为 A1 / B7 / C4，其中 C 类为在审或状态未定，不得写成已发表；原件 PDF 与可归属的公开学术记录目前都不在公开工作区。补齐原件前只以「CV 自述 + 会议议程」呈现，不给 DOI 或作者档案链接。</p></details>
+      <details><summary>Lab 是公司吗？团队多大？</summary><p>CloudSail Lab 是工作名与研究方向组织方式。既有实体为杭州青袖科技有限公司；本轮未注册新主体、未更名、未新增团队或顾问。人员按「一人实验室」如实描述。</p></details>
+      <details><summary>科研成果复现到哪一步？</summary><p>整体 L1：公开了规格、方法骨架、判据与可复跑命令。L2 需要授权数据与环境锁定，L3 需要第三方独立复核，均未达成。<code>pipeline.py --check</code> 在无授权数据时退出码 2，明确不生成示例数据。</p></details>
+      <details><summary>能付钱 / 能收款吗？</summary><p>目前不能。CPK <code>pay</code> 段仍全 null，不显示收款码或支付链接，只按订单索取安全收款信息。合作意向登记走 <code>/intent/</code>，不是支付通道。真实收款方式仍是唯一硬缺口。</p></details>
+      <details><summary>怎么核验这些数字？</summary><p>跑 <code>inventory.py</code> 重扫 /workspace 并逐 URL 检查 15 个渠道；跑各交付包 <code>verify.py</code> 与 <code>qa_live.py</code>；线上读 <code>/delivery/inventory.json</code> 与本页 <code>lab.json</code>。A/B 分桶与实验号由统一组件 CPK 提供。</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap b">
+    <div>CloudSail Lab · 工作名 · 独立 / 公开 / 可复现<br>未融资 · 未估值 · 未募资 · 未注册新主体 · 未新增论文与团队</div>
+    <div style="text-align:right">Apache-2.0 · Build in public<br><code id="foot-exp">CPK loading</code></div>
+  </div>
+</footer>
+
+<script src="https://sinyu1998-eng.github.io/pay/kit/config.js?v=1.0.15"></script>
+<script src="https://sinyu1998-eng.github.io/pay/kit/contact-pay-kit.js?v=1.0.15"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

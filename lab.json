@@ -1,0 +1,129 @@
+{
+  "lab": {
+    "name": "CloudSail Lab",
+    "nameStatus": "工作名（working name）· 未注册新主体、未更名既有实体",
+    "entity": "杭州青袖科技有限公司（CPK brand 段已核验登记，统一社会信用代码 91330110MAKRCGJ88C）",
+    "tagline": "独立 · 公开 · 可复现",
+    "positioning": "把已上线的工程资产按研究方向组织成一个可核验的独立研究实验室门户；不是新公司、不是融资主体、不是学术机构。",
+    "generated_at": "2026-12-22T14:05:52+08:00",
+    "boundary": [
+      "未融资、无估值、无投资方、未对外募资",
+      "未注册实验室主体，未更名既有公司",
+      "未新增论文、顶会一作、团队成员、顾问或合作机构",
+      "未新增收款方式；pay 段仍全 null",
+      "未登录任何账号、未发消息、未刷活跃、未提交第三方 PR"
+    ]
+  },
+  "metrics": [
+    {"label": "本地交付目录", "value": "170", "source": "inventory.py 实扫 2026-12-22 13:42"},
+    {"label": "本地文件", "value": "3943", "source": "inventory.py 实扫 2026-12-22 13:42"},
+    {"label": "线上渠道 HTTP 200", "value": "15 / 15", "source": "inventory.py 逐 URL 实测"},
+    {"label": "研究方向", "value": "5", "source": "本轮重构分组"},
+    {"label": "研究方向内资产条目", "value": "19", "source": "lab.json tracks.assets 计数，22/22 链接实测可达（含额外 3 个规格链接）"},
+    {"label": "研究条目复现性分级", "value": "12（A1/B7/C4）", "source": "REPRO_MATRIX.md"},
+    {"label": "社区内容条目", "value": "41", "source": "fde-community/content.json"}
+  ],
+  "verification_history": [
+    {"name": "TaskEnvelope 状态机自测", "result": "21 / 21", "when": "2026-12-22", "note": "node kit/task-envelope.js --self-test"},
+    {"name": "A2A 交付柜台线上核验", "result": "35 / 35", "when": "2026-12-22", "note": "verify.py"},
+    {"name": "FDE 社区线上核验", "result": "41 / 41", "when": "2026-12-22", "note": "verify.py"},
+    {"name": "KiteAI 交付包核验", "result": "61 / 61", "when": "2026-12-22", "note": "verify.py"}
+  ],
+  "tracks": [
+    {
+      "id": "T1",
+      "name": "Agent 互操作与交付凭证",
+      "en": "Agent Interop & Settlement Attestation",
+      "question": "两个 Agent 做完一笔活儿，谁证明活儿干完、钱该不该付、出问题找谁？",
+      "state": "原型可运行 · 规格级",
+      "assets": [
+        {"name": "A2A 交付柜台 /a2a/", "url": "https://sinyu1998-eng.github.io/a2a/", "tag": "已上线"},
+        {"name": "TaskEnvelope 状态机", "url": "https://sinyu1998-eng.github.io/a2a/kit/task-envelope.js", "tag": "可运行源码"},
+        {"name": "SDK / Broker 接入台 /sdk/", "url": "https://sinyu1998-eng.github.io/sdk/", "tag": "已上线"},
+        {"name": "CloudSail Broker 九段状态机", "url": "https://sinyu1998-eng.github.io/research-repro/docs/REPRO_MATRIX.md", "tag": "规格复用"}
+      ],
+      "evidence": "node kit/task-envelope.js --self-test → 21/21；--broker 真实联动取回 NEEDS_CREDENTIAL（缺 ATTESTER_PRIVATE_KEY / SCHEMA_UID），不伪造上链或收款"
+    },
+    {
+      "id": "T2",
+      "name": "算力与基准",
+      "en": "Compute & Benchmarking",
+      "question": "不同 GPU 与推理栈，能不能用第三方、可复跑的基准框架说清楚？",
+      "state": "标价目录已上线 · 跑分未复现",
+      "assets": [
+        {"name": "GPT 算力价格台 /compute/", "url": "https://sinyu1998-eng.github.io/compute/", "tag": "已上线"},
+        {"name": "OpenSilicon 对标项目", "url": "https://sinyu1998-eng.github.io/opensilicon/", "tag": "已上线"},
+        {"name": "OpenSilicon 复现规格", "url": "https://sinyu1998-eng.github.io/opensilicon/docs/REPRODUCIBILITY.md", "tag": "规格"},
+        {"name": "GPU 推理对标核验结论", "url": "https://sinyu1998-eng.github.io/opensilicon/docs/POSITIONING.md", "tag": "结论"}
+      ],
+      "evidence": "定位为第三方基准框架与当代 GPU 适配；未发布未复现跑分，P1 复现需 NVIDIA 卡"
+    },
+    {
+      "id": "T3",
+      "name": "具身与现场部署",
+      "en": "Embodied & Field Deployment",
+      "question": "前向部署小队进经营现场，人做过的每一步怎么变成可复用 AI 能力？",
+      "state": "内容与设计级 · 真机实拍未做",
+      "assets": [
+        {"name": "CloudSail 眼镜宣传片", "url": "https://sinyu1998-eng.github.io/glasses-film/", "tag": "已上线"},
+        {"name": "义乌 FDE 工坊推文备稿", "url": "https://sinyu1998-eng.github.io/fde-community/", "tag": "备稿 · 未发布"},
+        {"name": "AI STEAM 逐条付费 /ai-steam/", "url": "https://sinyu1998-eng.github.io/ai-steam/", "tag": "已上线"}
+      ],
+      "evidence": "宣传片 16 幕 / 32 项功能（已实现 13、工程目标 8 组、规划 9）、1920×1080 / 67.2s；无真机实拍与旁白，如实标注"
+    },
+    {
+      "id": "T4",
+      "name": "学习与社区",
+      "en": "Learning & Community",
+      "question": "课程、Skill、Agent 与公开构建日志，怎么按条目而非整包交付？",
+      "state": "可交互站点已上线",
+      "assets": [
+        {"name": "FDE 社区（AI STEAM 社区版）", "url": "https://sinyu1998-eng.github.io/fde-community/", "tag": "已上线"},
+        {"name": "AI STEAM 逐条解锁", "url": "https://sinyu1998-eng.github.io/ai-steam/", "tag": "Ed25519 本地验签"},
+        {"name": "课程与训练页", "url": "https://sinyu1998-eng.github.io/ai-frontier-under-30/courses/", "tag": "已上线"},
+        {"name": "Build in Public 构建日志", "url": "https://sinyu1998-eng.github.io/buildinpublic/", "tag": "已上线"}
+      ],
+      "evidence": "7 分类 / 41 条内容；18 篇推文状态如实写「备稿 · 未发布」；逐条付费复用同一把 Ed25519 公钥，只读不签发"
+    },
+    {
+      "id": "T5",
+      "name": "可复现性与治理",
+      "en": "Reproducibility & Governance",
+      "question": "哪些是事实、哪些是规格、哪些只是计划？能不能一条命令查清？",
+      "state": "L1 规格级 · 无授权数据不生成结果",
+      "assets": [
+        {"name": "科研成果复现台", "url": "https://sinyu1998-eng.github.io/research-repro/", "tag": "已上线"},
+        {"name": "12 条研究条目分级矩阵", "url": "https://sinyu1998-eng.github.io/research-repro/docs/REPRO_MATRIX.html", "tag": "公开"},
+        {"name": "统一交付台 /delivery/", "url": "https://sinyu1998-eng.github.io/delivery/", "tag": "已上线"},
+        {"name": "研究档案页 /research/", "url": "https://sinyu1998-eng.github.io/research/", "tag": "已上线"}
+      ],
+      "evidence": "pipeline.py --check 在无授权数据时按设计退出码 2，明确拒绝生成示例数据；12 条原件 PDF 均不在公开工作区"
+    }
+  ],
+  "repro_levels": [
+    {"level": "L1", "name": "规格 / 方法骨架", "current": "当前状态", "criteria": "公开规格、判据、可复跑命令；不产出结果"},
+    {"level": "L2", "name": "复现执行", "current": "未达成", "criteria": "授权数据 + 环境锁定 + 一条命令跑完 + 原始日志与结果哈希"},
+    {"level": "L3", "name": "第三方复核", "current": "未达成", "criteria": "第三方独立跑通并出具可核验记录"}
+  ],
+  "funding_posture": {
+    "marketFact": "2026 年「新型实验室 / new research labs」确为融资窗口：Dealroom 数据显示 2026 年至今风投已向 2025 年起成立的 AI 初创投入 188 亿美元；AMI Labs 10.3 亿美元种子、Ineffable Intelligence 11 亿美元种子、Periodic Labs 3 亿美元种子、River AI 洽谈 10 亿美元等均为公开报道。",
+    "gap": "上述案例的共同前提是明星研究员履历、产品前（pre-product）长期研究与技术主权溢价；本 Lab 不具备这些前提，因此不构成对本项目的估值、融资能力或成功率推断。",
+    "sayable": [
+      "独立、公开、可复现的研究组织方式；本轮把既有资产重组为 5 个研究方向",
+      "真实工程资产：15 / 15 线上渠道 HTTP 200、170 个本地交付目录、3943 个文件（inventory.py 实扫）",
+      "可跑的状态机：node kit/task-envelope.js --self-test → 21/21；--broker 与九段 broker 真实联动并如实带回 NEEDS_CREDENTIAL",
+      "12 条研究条目的证据分级 A1 / B7 / C4；C 类在审或状态未定，不写成已发表",
+      "5 个研究方向及各自当前状态（L1 规格级 / 已上线 / 内容级），逐条给链接与判据",
+      "既有实体与许可证：杭州青袖科技有限公司（CPK brand 段已核验登记）；公开仓 Apache-2.0",
+      "A/B 与实验号：CPK 现行版本、稳定分桶、各交付包 verify.py 输出"
+    ],
+    "unsayable": [
+      "融资额、估值、投资方、轮次、TS、「正在募资」「已获意向」",
+      "顶会一作、论文原件、DOI、ORCID、学术任职、审稿身份",
+      "团队规模、顾问、导师、合作机构、客户名单、营收、跑分、基准结果、算力规模",
+      "「已复现成功」「已上链」「已收款」「已获激励」「已加入工作组」「已提交提案」",
+      "把他人融资案例的估值倍数或融资节奏类比到本项目",
+      "收款码、支付链接、对公账户：pay 段仍全 null"
+    ]
+  }
+}

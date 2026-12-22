@@ -1,0 +1,28 @@
+# CloudSail Lab · machine-readable index
+# 独立 / 公开 / 可复现的研究方向组织方式（工作名；未融资、无估值、未注册新主体）
+
+Home            https://sinyu1998-eng.github.io/lab/
+Data source     https://sinyu1998-eng.github.io/lab/lab.json
+Research agenda https://sinyu1998-eng.github.io/lab/RESEARCH_AGENDA.md
+Funding posture https://sinyu1998-eng.github.io/lab/FUNDING_POSTURE.md
+Governance      https://sinyu1998-eng.github.io/lab/GOVERNANCE.md
+Build log       https://sinyu1998-eng.github.io/lab/BUILD_LOG.md
+README          https://sinyu1998-eng.github.io/lab/README.md
+Source repo     https://github.com/sinyu1998-eng/lab
+
+## Research tracks
+T1 Agent 互操作与交付凭证   https://sinyu1998-eng.github.io/a2a/
+T2 算力与基准               https://sinyu1998-eng.github.io/compute/
+T3 具身与现场部署           https://sinyu1998-eng.github.io/glasses-film/
+T4 学习与社区               https://sinyu1998-eng.github.io/fde-community/
+T5 可复现性与治理           https://sinyu1998-eng.github.io/research-repro/
+
+## Artifact index
+Delivery index  https://sinyu1998-eng.github.io/delivery/
+Build in public https://sinyu1998-eng.github.io/buildinpublic/
+Contact / pay   https://sinyu1998-eng.github.io/pay/
+Intent registry https://sinyu1998-eng.github.io/intent/
+
+## Status
+CPK v1.0.15 / EXP-24 · Apache-2.0 · 15/15 live channels HTTP 200 · pay segment null
+Not funded, no valuation, no investors, no fundraising, no new papers or team members.
